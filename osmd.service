@@ -1,0 +1,12 @@
+[Unit]
+Description=ConfigServer Outgoing Spam Monitor
+After=network.target
+
+[Service]
+LimitNOFILE=4096
+ExecStart=/etc/osm/osmd.pl
+Type=forking
+PIDFile=/var/run/osmd.pid
+
+[Install]
+WantedBy=multi-user.target

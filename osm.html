@@ -1,0 +1,256 @@
+<a id='main' href='#'></a>
+<div class='alert alert-info h1'>ConfigServer Outgoing Spam Monitor</div>
+
+<div class='panel panel-primary'>
+<div class='panel-body'>
+<p>ConfigServer Outgoing Spam Monitor (osm) has been designed to use multiple methods to monitor outgoing email and SMTP connections for activity that could indicate a spammer is active on a server.</p>
+
+<p>With the proliferation of web scripts in shared hosting environments that are often poorly maintained or badly written, the chances of a hacker exploiting vulnerabilities in scripts is at an all time high. Additionally, end-user PC's and other devices that send email through a server (relay) that have been compromised and used as a spam source has always been a problem. These issues along with spammers deliberately targeting hosting providers by purchasing accounts simply to send out spam have kept the diligence required to prevent spam from being sent from servers all the more difficult.</p>
+
+<div>
+	osm Features:
+	<ul>
+		<li>Outgoing email sent via exim is tracked by Control Panel account</li>
+		<li>Matching Subject headers for outgoing email sent via exim is tracked by Control Panel account</li>
+		<li>Script path location (cwd) is tracked by Control Panel account</li>
+		<li>Matching script path location (cwd) is tracked by Control Panel account</li>
+		<li>Outgoing SMTP connections to remote servers (that bypass exim) are tracked by Control Panel account</li>
+		<li>Matching script path location for outgoing SMTP connections to remote servers (that bypass exim) are tracked</li>
+		<li>Authenticated outgoing email is tracked by email account and connecting IP address</li>
+		<li>osm uses real-time Packet Inspection to track SMTP connections, this is primarily useful if you cannot use the csf SMTP_BLOCK or Control Panel provided equivalent feature</li>
+		<li>Configurable trigger counts for each type of tracking by Control Panel account on a per email/connection per second basis</li>
+		<li>Apache Status information us used to link outgoing email with actual scripts being used</li>
+		<li>Multiple actions can be performed once a report is raised after a trigger count is reached:</li>
+			<ul>
+				<li>Send an email report of the events</li>
+				<li>Store the report of events to view in the Control Panel UI</li>
+				<li>Hold outgoing email from the Control Panel/email account in the exim queue</li>
+				<li>Discard outgoing email from the Control Panel/email account</li>
+				<li>Suspend the whole Control Panel account</li>
+				<li>Prevent the email account from logging in</li>
+				<li>Rename the reported path</li>
+				<li>Run the custom script configured in the Control Panel UI</li>
+				<li>Rename the file determined from the Apache Status</li>
+				<li>Block the IP address (AUTHRELAY, ALWAYSRELAY, POPRELAY, Apache Status) in csf</li>
+			</ul>
+		<li>Custom action script is configurable and can be sent JSON, YAML, XML and PERL data structures to allow for client specific actions</li>
+		<li>Inheritance rules are used to configure all trigger counts for each Control Panel account plus the default settings</li>
+	</ul>
+
+Please also see the <a href='https://www.configserver.com/cp/osmfaq.html' target='_blank'>osm FAQ</a> for additional information.
+</div>
+</div>
+</div>
+<hr>
+
+<a id='osmd' href='#'></a>
+<div class='alert alert-info h2'>osm Daemon</div>
+
+<div class='panel panel-primary'>
+<div class='panel-heading'>osmd</div>
+<div class='panel-body'>
+<p>You can enable/disable the osm daemon that does all of the work for this product. If osmd is disabled, no monitoring will be performed. What osm monitors is configurable in the <a href='#settings'>Main Configuration</a> and <a href='#actions'>Event Configuration</a> pages.</p>
+</div>
+</div>
+
+<a id='packet' href='#'></a>
+<div class="panel-group">
+<div class='panel panel-primary'>
+<div class='panel-heading'>SMTP Packet Interception (packet)</div>
+<div class='panel-body'>
+<p>osm uses a hook into the Linux kernel to intercept outbound (or to localhost) SMTP connections on port 25, 465 and 587. While this technique cannot count the number of actual emails (it cannot look inside the packets), it does provide information about the outgoing connection including the source IP and port and the destination IP and port. Using this information osm determines which process is using this connection and obtains information from the process that provides that details needed to track the emails.</p>
+
+<p>osm keeps track of the number of outgoing connections made by each Control Panel account in use as well as the path used by the process sending the email. If the number of connections made by a single Control Panel account exceeds the configured limit, a report is triggered.</p>
+
+<p>See possible restrictions on this functionality in the <a href='#limitations'>Limitations section</a>.</p>
+
+<p>Additionally, the packet inspection process also tries to match the running process with related URL's being accessed to try and determine the possible script in use (see <a href='#apache'>Apache Status</a> section).</p>
+</div>
+</div>
+
+<a id='packet:cwd' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>SMTP Packet Interception Path Matching (packet:cwd)</div>
+<div class='panel-body'>
+<p>As part of the Packet Interception process, osm determines the path being used by the process sending email. osm counts matching paths used by connections and if the number for the same path exceeds the configured limit, a report is triggered.</p>
+</div>
+</div>
+</div>
+
+<a id='logline' href='#'></a>
+<div class="panel-group">
+<div class='panel panel-primary'>
+<div class='panel-heading'>Exim Log Line Processing (logline)</div>
+<div class='panel-body'>
+<p>osm monitors the exim email log for lines generated when exim sends out email. osm uses the information from these log lines to determine how the email is being sent. If it is via an authorised email account login, that account will be tracked and if it exceeds the configured limit, a report is triggered. The source IP address of the account relaying email through the server is also noted.</p>
+
+<p>If the log lines are being generated from a local source (script) then the Control Panel user account that is used is tracked and if it exceeds the configured limit, a report is triggered.</p>
+
+<p>Additionally, the Log Line process also tries to match the running process with related URL's being accessed to try and determine the possible script in use (see <a href='#apache'>Apache Status</a> section).</p>
+</div>
+</div>
+
+<a id='logline:subject' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Exim Log Line Subject Matching (logline:subject)</div>
+<div class='panel-body'>
+<p>As part of the Exim log line processing, osm keeps track of matching email Subjects being used and if the number for the same Subject exceeds the configured limit, a report is triggered.</p>
+</div>
+</div>
+</div>
+
+<a id='cwdcheck' href='#'></a>
+<div class="panel-group">
+<div class='panel panel-primary'>
+<div class='panel-heading'>Exim Log Line Path Processing (cwdcheck)</div>
+<div class='panel-body'>
+<p>In addition the logline processing, osm also monitors the log lines generated by exim that specify the path (cwd=/path/to/script/) that exim determines is used by the process sending out email. osm counts the Control Panel user that owns the path being used and if the number for the same account exceeds the configured limit, a report is triggered.</p>
+
+<p>Additionally, the Exim Log Line Path Processing process also tries to match the running process with related URL's being accessed to try and determine the possible script in use (see <a href='#apache'>Apache Status</a> section).</p>
+</div>
+</div>
+
+<a id='cwdcheck:cwd' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Exim Log Line Path Matching (cwdcheck:cwd)</div>
+<div class='panel-body'>
+<p>As part of the Exim Log Line Path Processing, osm keeps track of matching paths being used and if the number for the same path exceeds the configured limit, a report is triggered.</p>
+</div>
+</div>
+</div>
+<hr>
+
+<a id='recipients' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Exim Log Line Multiple Recipient Processing</div>
+<div class='panel-body'>
+<p>Where there are multiple recipients on a single exim log line, osm will reprocess the line for the total number of recipients listed. This ensures that for this type of detection a single email sent to hundreds of recipients will not count as a single event, but the total number of recipients. This option can be disabled if each log line should be treated as a single event.</p>
+</div>
+</div>
+<hr>
+
+<a id='apache' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Apache Status</div>
+<div class='panel-body'>
+<p>If enabled in settings, whenever one of the three event types is triggered osm tries to match the event with URL's currently being accessed by the Control Panel account involved. If it can determine matching connections, it will use these to list possible scripts that are currently in use and provides this information to the generated report. See possible restrictions on this functionality in the <a href='#limitations'>Limitations section</a>.</p>
+
+<div class='bs-callout bs-callout-danger'>Note: We do <strong>not</strong> recommend enabling the <span class='label label-default' style='font-size: 85%'>Perform actions on Apache Status results</span> setting as this could easily lead to false-positive IP address blocks and script renaming. This feature should only be used for reporting and investigation purposes</div>
+
+If Apache is not used or Apache Status does not function as normal for a Control Panel Server, then the setting <span class='label label-default' style='font-size: 85%'>Perform Apache Status lookups to try and identify scripts and connecting IPs</span> should be disabled.
+</div>
+</div>
+<hr>
+
+<div class='alert alert-info h2'>osm Control Panel User Interface</div>
+
+<a id='settings' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Main Configuration for Settings</div>
+<div class='panel-body'>
+<p>All configuration for osm is done through the Control Panel UI. This includes configuration settings as well as Default and per Control Panel account report trigger counts and actions (based on an inheritence system).</p>
+</div>
+</div>
+
+<a id='actions' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Event Configuration for Reports/Triggers/Actions</div>
+<div class='panel-body'>
+<p>When the number of events being monitored by osm <em>exceeds</em> the configured trigger count within the configured time interval, a report is generated and any configured actions are performed based on the information provided in the report from each of the events that exceeded the trigger count.</p>
+
+<p>Events are discarded when their age exceeds the configured time interval or if they are used in a report (but only for the trigger exceeded).</p>
+
+<p>One or more actions can be performed when a report is generated depend on the information obtained by osm for each event.</p>
+
+<p>Actions types:</p>
+<table class='table'>
+<thead><th>Name</th><th>Action</th></tr></thead>
+<tr><td><i class='fas fa-at text-danger' title='Email'></i> Email</td><td>Send an email report of the events</td><tr>
+<tr><td><i class='far fa-hdd text-danger' title='Store'></i> Store</td><td>Store the report of events to view in the Control Panel UI</td><tr>
+<tr><td><i class='fas fa-pause text-danger' title='Hold'></i> Hold</td><td>Hold outgoing email from the Control Panel/email account in the exim queue (local deliveries are not affected)</td><tr>
+<tr><td><i class='fas fa-ban text-danger' title='Disable'></i> Disable</td><td>Discard outgoing email from the Control Panel/email account (local deliveries are not affected)</td><tr>
+<tr><td><i class='far fa-pause-circle text-danger' title='Suspend'></i> Suspend</td><td>Suspend the whole Control Panel account</td><tr>
+<tr><td><i class='fas fa-user-slash text-danger' title='Login'></i> Login</td><td>Prevent the email account from logging in</td><tr>
+<tr><td><i class='far fa-folder-open text-danger' title='Renamepath'></i> Renamepath</td><td>Rename the reported path</td><tr>
+<tr><td><i class='fas fa-cog text-danger' title='Custom'></i> Custom</td><td>Run the custom script configured in the Control Panel UI</td><tr>
+<tr><td><i class='far fa-copy text-danger' title='Renamefile'></i> Renamefile</td><td>Rename the file determined from the Apache Status</td><tr>
+<tr><td><i class='fas fa-fire text-danger' title='Firewall'></i> Firewall</td><td>Block the IP address (AUTHRELAY, ALWAYSRELAY, POPRELAY, Apache Status) in csf</td><tr>
+</table>
+</div>
+</div>
+
+<a id='custom' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Custom Action</div>
+<div class='panel-body'>
+<p>This is configured in the osm Settings. It must point to a pre-existing excecutable <code>chmod +x</code> script that contains a valid <code>shebang!</code> line. When a report is configured to run this custom action, the script is executed and passed the report data in a format chosen in the <a href='#settings'>Main Configuration</a> page.</p>
+
+<p>Valid formats for the passed data include:</p>
+<table class='table'>
+<thead><th>Name</th><th>Data Type</th></tr></thead>
+<tr><td>JSON</td><td><a href='https://www.json.org/' target='_blank'>https://www.json.org/</a></td><tr>
+<tr><td>YAML</td><td><a href='http://yaml.org/' target='_blank'>http://yaml.org/</a></td><tr>
+<tr><td>XML</td><td><a href='https://www.w3.org/XML/' target='_blank'>https://www.w3.org/XML/</a></td><tr>
+<tr><td>PERL</td><td><a href='https://perldoc.perl.org/Data/Dumper.html' target='_blank'>https://perldoc.perl.org/Data/Dumper.html</a></td><tr>
+</table>
+</div>
+</div>
+
+<a id='triggers' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Trigger Levels</div>
+<div class='panel-body'>
+<p>This is configured in the <a href='#settings'>Main Configuration</a>.</p>
+<p>This option provides the ability to have multiple trigger settings for each event type and therefore different actions based on the levels set. For example, if this setting is set to 3:</p>
+<p>Each event type will now three trigger settings, so:
+<ol>
+<li>if 101 emails are sent every 300 seconds which triggers a logline report, perform actions Email and Store</li>
+<li>if 501 emails are sent every 300 seconds which triggers a logline report, perform actions Email and Store and Hold</li>
+<li>if 1001 emails are sent every 300 seconds which triggers a logline report, perform actions Email and Store and Suspend</li>
+</ol>
+</p>
+</div>
+</div>
+
+<a id='ignore' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Ignore Events</div>
+<div class='panel-body'>
+<p>Events can be ignored by adding entries in the <a href='#settings'>Main Configuration</a>.</p>
+<p>Simply place one entry per line for Control Panel user, email address, group, IP address, directory path or script (with path) to ignore.</p>
+<p>All of these entries in the ignore list are checked against all event fields for a match and if found, the event will be ignored.</p>
+<p><div class='bs-callout bs-callout-danger'>Note: Wildcards and regular expressions can <strong>not</strong> be used</div></p>
+<p>To ignore a logline email based on <b>subject</b>, construct the entry with a subject: prefix and then a regex (perlre) <code>subject:[subjectregex]</code>, e.g. <code>subject:^Special Subject \(Email|Message\)</code></p>
+</div>
+</div>
+<hr>
+
+<a id='requirements' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Requirements</div>
+<div class='panel-body'>
+<ul>
+<li>cPanel/WHM and Directadmin (supported versions)</li>
+<li>Server with static IPv4 address (for licensing)</li>
+<li>Redhat/CentOS/CloudLinux Linux v7/8</li>
+<li>Apache with mod_status required for the <a href='#apache'>Apache Status</a> feature</li>
+<li>Pcap Kernel access via libpcap required for <a href='#packet'>SMTP Packet Interception</a></li>
+<li>csf for IP address blocking</li>
+</ul>
+</div>
+</div>
+
+<a id='limitations' href='#'></a>
+<div class='panel panel-primary'>
+<div class='panel-heading'>Limitations</div>
+<div class='panel-body'>
+<ul>
+<li>Without mod_status configured via Easyapache, the <a href='#apache'>Apache Status</a> feature cannot be used</li>
+<li>mod_rewrite rules in local htaccess files may break <a href='#apache'>Apache Status</a> functionality</li>
+<li>IP address event triggers (by (AUTHRELAY, ALWAYSRELAY, POPRELAY email events) are controlled by the "Default" settings in <a href='#actions'>Event Configuration</a></li>
+<li>Duplication of reports will occur between logline and cwdcheck report types as they are often referring to the same email event. However, each event type offers different triggers to detect outgoing spam patterns</li>
+<li>The <a href='#packet'>SMTP Packet Interception</a> feature will not function on Virtuozzo/OpenVZ Servers as the kernels do not support Pcap access</li>
+<li>See the <a href='https://www.configserver.com/cp/osmfaq.html' target='_blank'>osm FAQ</a> for additional information</li>
+</ul>
+</div>
+</div>

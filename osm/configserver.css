@@ -1,0 +1,364 @@
+.font-bold {
+  font-weight: bold;
+}
+.modalButton {
+	cursor:pointer;
+}
+.icon-configserver {
+	color: #990000;
+}
+.clientip {
+	cursor: pointer;
+	color: #990000;
+}
+.btn-default:active,
+.btn-default:visited,
+.btn-default:focus,
+.btn-default {
+	background:#FFFFFF;
+	border-radius:3px;
+	border:1px solid #A6C150;
+	color:#990000 !important;
+    box-shadow: 0 0 0 0;
+}
+.btn-default:hover {
+	border:1px solid #A6C150;
+	background: #F5F5F5;
+	outline: 0 !important;;
+    box-shadow: 0 0 0 0;
+}
+.btn-primary:active,
+.btn-primary:visited,
+.btn-primary:focus,
+.btn-primary {
+    box-shadow: 0 0 0 0;
+}
+.btn-primary:hover {
+    box-shadow: 0 0 0 0;
+}
+.btn-danger:active,
+.btn-danger:visited,
+.btn-danger:focus,
+.btn-danger {
+    box-shadow: 0 0 0 0;
+}
+.btn-danger:hover {
+    box-shadow: 0 0 0 0;
+}
+textarea, input[type=text], select {
+	-webkit-transition: all 0.30s ease-in-out;
+	-moz-transition: all 0.30s ease-in-out;
+	-ms-transition: all 0.30s ease-in-out;
+	-o-transition: all 0.30s ease-in-out;
+	transition: all 0.30s ease-in-out;
+	border-radius:3px;
+	outline: none;
+	padding: 3px 0px 3px 3px;
+	margin: 5px 1px 3px 0px;
+	border: 1px solid #990000;
+}
+textarea:focus, input[type=text]:focus, select:focus {
+	box-shadow: 0 0 5px #CC0000;
+	padding: 3px 0px 3px 3px;
+	margin: 5px 1px 3px 0px;
+	border: 1px solid #990000;
+}
+.td-btn {
+	width: 200px;
+}
+.td-text {
+}
+th {
+	background: #F4F4EA;
+}
+.table tbody>tr>td {
+	vertical-align: middle;
+}
+.panel-default > .panel-heading-cxs {
+	font-weight: bold;
+	background: #F4F4EA;
+}
+.panel-default > .panel-footer-cxs {
+	font-weight: bold;
+	background: #F4F4EA;
+}
+#loader {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	z-index: 1;
+	margin: -75px 0 0 -75px;
+	border: 16px solid #F4F4EA;
+	border-radius: 50%;
+	border-top: 16px solid #990000;
+	border-bottom: 16px solid #990000;
+	width: 120px;
+	height: 120px;
+	-webkit-animation: spin 2s linear infinite;
+	animation: spin 2s linear infinite;
+}
+@-webkit-keyframes spin {
+	0% { -webkit-transform: rotate(0deg); }
+	100% { -webkit-transform: rotate(360deg); }
+}
+@keyframes spin {
+	0% { transform: rotate(0deg); }
+	100% { transform: rotate(360deg); }
+}	
+.bs-callout {
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #eee;
+    border-left-width: 5px;
+    border-radius: 3px;
+}
+.bs-callout h4 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.bs-callout p:last-child {
+    margin-bottom: 0;
+}
+.bs-callout code {
+    border-radius: 3px;
+}
+.bs-callout+.bs-callout {
+    margin-top: -5px;
+}
+.bs-callout-success {
+    border-left-color: #5cb85c;
+	background-color: #edf7ed;
+}
+.bs-callout-success h4 {
+    color: #5cb85c;
+}.bs-callout-info {
+    border-left-color: #5bc0de;
+	background-color: #eaf7fb;
+}
+.bs-callout-info h4 {
+    color: #5bc0de;
+}
+.bs-callout-warning {
+    border-left-color: #f0ad4e;
+	background-color: #fdf4e8;
+}
+.bs-callout-warning h4 {
+    color: #f0ad4e;
+}
+.bs-callout-danger {
+    border-left-color: #d9534f;
+	background-color: #faebea;
+}
+.bs-callout-danger h4 {
+    color: #d9534f;
+}
+.toplink {
+	cursor: pointer;
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	z-index: 9999 !important;
+	font-size: 36px;
+	opacity: 0.5;
+	display:none;
+}
+.botlink {
+	cursor: pointer;
+	position:fixed;
+	bottom:20px;
+	right:20px;
+	z-index: 9999 !important;
+	font-size: 36px;
+	opacity: 0.5;
+	display:none;
+}
+.btn-blacklist { 
+  color: #FFFFFF; 
+  background-color: #000000; 
+  border-color: #000000; 
+} 
+ 
+.btn-blacklist:hover, 
+.btn-blacklist:focus, 
+.btn-blacklist:active, 
+.btn-blacklist.active, 
+.open .dropdown-toggle.btn-blacklist { 
+  color: #FFFFFF; 
+  background-color: #404040; 
+  border-color: #000000; 
+} 
+ 
+.btn-blacklist:active, 
+.btn-blacklist.active, 
+.open .dropdown-toggle.btn-blacklist { 
+  background-image: none; 
+} 
+ 
+.btn-blacklist.disabled, 
+.btn-blacklist[disabled], 
+fieldset[disabled] .btn-blacklist, 
+.btn-blacklist.disabled:hover, 
+.btn-blacklist[disabled]:hover, 
+fieldset[disabled] .btn-blacklist:hover, 
+.btn-blacklist.disabled:focus, 
+.btn-blacklist[disabled]:focus, 
+fieldset[disabled] .btn-blacklist:focus, 
+.btn-blacklist.disabled:active, 
+.btn-blacklist[disabled]:active, 
+fieldset[disabled] .btn-blacklist:active, 
+.btn-blacklist.disabled.active, 
+.btn-blacklist[disabled].active, 
+fieldset[disabled] .btn-blacklist.active { 
+  background-color: #000000; 
+  border-color: #000000; 
+} 
+ 
+.btn-blacklist .badge { 
+  color: #000000; 
+  background-color: #FFFFFF; 
+}
+
+.btn-lowscoringspam { 
+  color: #000000; 
+  background-color: #F8EDBA; 
+  border-color: #F4E08B; 
+} 
+ 
+.btn-lowscoringspam:hover, 
+.btn-lowscoringspam:focus, 
+.btn-lowscoringspam:active, 
+.btn-lowscoringspam.active, 
+.open .dropdown-toggle.btn-lowscoringspam { 
+  color: #000000; 
+  background-color: #F4E08B; 
+  border-color: #F4E08B; 
+} 
+ 
+.btn-lowscoringspam:active, 
+.btn-lowscoringspam.active, 
+.open .dropdown-toggle.btn-lowscoringspam { 
+  background-image: none; 
+} 
+ 
+.btn-lowscoringspam.disabled, 
+.btn-lowscoringspam[disabled], 
+fieldset[disabled] .btn-lowscoringspam, 
+.btn-lowscoringspam.disabled:hover, 
+.btn-lowscoringspam[disabled]:hover, 
+fieldset[disabled] .btn-lowscoringspam:hover, 
+.btn-lowscoringspam.disabled:focus, 
+.btn-lowscoringspam[disabled]:focus, 
+fieldset[disabled] .btn-lowscoringspam:focus, 
+.btn-lowscoringspam.disabled:active, 
+.btn-lowscoringspam[disabled]:active, 
+fieldset[disabled] .btn-lowscoringspam:active, 
+.btn-lowscoringspam.disabled.active, 
+.btn-lowscoringspam[disabled].active, 
+fieldset[disabled] .btn-lowscoringspam.active { 
+  background-color: #F8EDBA; 
+  border-color: #F4E08B; 
+} 
+ 
+.btn-lowscoringspam .badge { 
+  color: #F8EDBA; 
+  background-color: #000000; 
+}
+
+.btn-highscoringspam { 
+  color: #fff; 
+  background-color: #F0AD4E; 
+  border-color: #CC6600; 
+} 
+ 
+.btn-highscoringspam:hover, 
+.btn-highscoringspam:focus, 
+.btn-highscoringspam:active, 
+.btn-highscoringspam.active, 
+.open .dropdown-toggle.btn-highscoringspam { 
+  color: #fff; 
+  background-color: #CC6600; 
+  border-color: #CC6600; 
+} 
+ 
+.btn-highscoringspam:active, 
+.btn-highscoringspam.active, 
+.open .dropdown-toggle.btn-highscoringspam { 
+  background-image: none; 
+} 
+ 
+.btn-highscoringspam.disabled, 
+.btn-highscoringspam[disabled], 
+fieldset[disabled] .btn-highscoringspam, 
+.btn-highscoringspam.disabled:hover, 
+.btn-highscoringspam[disabled]:hover, 
+fieldset[disabled] .btn-highscoringspam:hover, 
+.btn-highscoringspam.disabled:focus, 
+.btn-highscoringspam[disabled]:focus, 
+fieldset[disabled] .btn-highscoringspam:focus, 
+.btn-highscoringspam.disabled:active, 
+.btn-highscoringspam[disabled]:active, 
+fieldset[disabled] .btn-highscoringspam:active, 
+.btn-highscoringspam.disabled.active, 
+.btn-highscoringspam[disabled].active, 
+fieldset[disabled] .btn-highscoringspam.active { 
+  background-color: #F0AD4E; 
+  border-color: #CC6600; 
+} 
+ 
+.btn-highscoringspam .badge { 
+  color: #F0AD4E; 
+  background-color: #fff; 
+}
+
+.btn-whitelist { 
+  color: #000000; 
+  background-color: #FFFFFF; 
+  border-color: #DDDDDD; 
+} 
+ 
+.btn-whitelist:hover, 
+.btn-whitelist:focus, 
+.btn-whitelist:active, 
+.btn-whitelist.active, 
+.open .dropdown-toggle.btn-whitelist { 
+  color: #000000; 
+  background-color: #f2f2f2; 
+  border-color: #DDDDDD; 
+} 
+ 
+.btn-whitelist:active, 
+.btn-whitelist.active, 
+.open .dropdown-toggle.btn-whitelist { 
+  background-image: none; 
+} 
+ 
+.btn-whitelist.disabled, 
+.btn-whitelist[disabled], 
+fieldset[disabled] .btn-whitelist, 
+.btn-whitelist.disabled:hover, 
+.btn-whitelist[disabled]:hover, 
+fieldset[disabled] .btn-whitelist:hover, 
+.btn-whitelist.disabled:focus, 
+.btn-whitelist[disabled]:focus, 
+fieldset[disabled] .btn-whitelist:focus, 
+.btn-whitelist.disabled:active, 
+.btn-whitelist[disabled]:active, 
+fieldset[disabled] .btn-whitelist:active, 
+.btn-whitelist.disabled.active, 
+.btn-whitelist[disabled].active, 
+fieldset[disabled] .btn-whitelist.active { 
+  background-color: #FFFFFF; 
+  border-color: #DDDDDD; 
+} 
+ 
+.btn-whitelist .badge { 
+  color: #FFFFFF; 
+  background-color: #000000; 
+}
+.comment {
+	border-radius:5px;
+	border: 1px solid #DDDDDD;
+	padding: 10px;
+	font-family: Courier New, Courier;
+	font-size: 14px;
+}

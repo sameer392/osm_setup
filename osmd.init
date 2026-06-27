@@ -1,0 +1,96 @@
+#!/bin/sh
+#
+###############################################################################
+# osmd
+# Copyright 2018, Way to the Web Limited
+# URL: http://www.configserver.com
+# Email: sales@waytotheweb.com
+###############################################################################
+#
+# chkconfig: 2345 80 30
+# description: ConfigServer Outgoing Spam Monitor
+#
+### BEGIN INIT INFO
+# Provides:          osmd
+# Required-Start:    $remote_fs $syslog
+# Required-Stop:     $remote_fs $syslog
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: ConfigServer Outgoing Spam Monitor
+# Description:       ConfigServer Outgoing Spam Monitor daemon process
+### END INIT INFO
+#
+
+[ -f /etc/osm/osmd.pl ] || exit 0
+
+# Source function library.
+if [ -f /etc/init.d/functions ]; then
+	. /etc/init.d/functions
+fi
+
+RETVAL=0
+DAEMON=/etc/osm/osmd.pl
+PIDOF=pidof
+
+if [ -f /etc/SuSE-release ]; then
+	. /etc/rc.status
+	rc_reset
+fi
+
+# See how we were called.
+case "$1" in
+  start)
+	echo -n "Starting osmd daemon:"
+	$DAEMON
+	if [ -f /etc/SuSE-release ]; then
+		rc_status -v
+	elif [ -f /etc/debian_version ] || [ -f /etc/lsb-release ] || [ -f /etc/gentoo-release ]; then
+		echo " Done"
+	else
+		success
+		echo
+	fi
+	;;
+  stop)
+	echo -n "Stopping osmd daemon:"
+	if [ -f /etc/SuSE-release ]; then
+		killproc osmd
+		rc_status -v
+	elif [ -f /etc/debian_version ] || [ -f /etc/lsb-release ] || [ -f /etc/gentoo-release ]; then
+		kill `$PIDOF osmd`
+		echo " Done"
+	else
+		killproc osmd
+		success
+		echo
+	fi
+	;;
+  status)
+        echo -n "Status of osmd daemon:"
+	if [ -f /etc/SuSE-release ]; then
+	        checkproc osmd
+	        rc_status -v
+		RETVAL=$?
+	elif [ -f /etc/debian_version ] || [ -f /etc/lsb-release ] || [ -f /etc/gentoo-release ]; then
+		if [ -n "`$PIDOF osmd`" ]; then
+			echo " Running"
+		else
+			echo " Stopped"
+			RETVAL=3
+		fi
+	else
+		status osmd
+		RETVAL=$?
+		echo
+	fi
+        ;;
+  restart|force-reload)
+	$0 stop
+	$0 start
+	;;
+  *)
+	echo "Usage: /etc/init.d/osmd start|stop|restart|status"
+	exit 1
+esac
+
+exit $RETVAL

@@ -1,0 +1,6 @@
+/var/log/osmd.log {
+        weekly
+        rotate 1
+        compress
+	create 0600 root root
+}

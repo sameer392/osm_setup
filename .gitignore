@@ -1,0 +1,4 @@
+# License payload is server-specific; copy from a working 3.00 install, do not commit.
+osm.data
+osm.data.new
+osm.data.new.tmp

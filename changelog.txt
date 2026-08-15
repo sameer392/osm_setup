@@ -1,3 +1,5 @@
+3.00  - Product End of Life: Required for Way to the Web closure
+
 2.06  - Added official release and full support on DirectAdmin for RHEL derived
         and Ubuntu/Debian operating systems
 

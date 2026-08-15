@@ -32,6 +32,10 @@ cp -avf osmpcap.cpanel.sh /etc/osm/osmpcap.sh
 if [ ! -e "/etc/osm/osm.config" ]; then
     cp -avf osm.config /etc/osm/
 fi
+if [ ! -e "/etc/osm/osm.data" ] && [ -e "osm.data" ]; then
+    cp -avf osm.data /etc/osm/
+    chmod 644 /etc/osm/osm.data
+fi
 if [ ! -e "/etc/logrotate.d/osmd" ]; then
 	cp -avf osmd.logrotate /etc/logrotate.d/osmd
 fi

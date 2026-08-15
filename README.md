@@ -14,11 +14,11 @@ For internal review and server setup. See `license.txt` for product terms.
 cd /root
 git clone git@github.com:sameer392/osm_setup.git
 cd osm_setup
-# Optional: copy osm.data from a working OSM 3.00 server into this directory
-# (do not commit osm.data). The installer will install it if present.
+# Required: copy osm.data privately (not in git) into this directory
+cp -a /root/osm-reinstall/osm.data ./osm.data
 sh install.sh
 ```
 
-The installer does not overwrite an existing `/etc/osm/osm.config`.
+`osm.config` in this repo is the production template (triggers, ports, email). The installer copies it only when `/etc/osm/osm.config` does not already exist.
 
-`osm.data` is the per-server license cache from a licensed 3.00 install. Keep it off git; copy it privately onto each new server if that host should run OSM.
+`osm.data` is the license cache. Do not commit it. Keep a private copy (for example `/root/osm-reinstall/osm.data`) and place it next to `install.sh` before installing.
